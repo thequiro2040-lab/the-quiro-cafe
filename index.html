@@ -1,11 +1,304 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#173d2d" />
-    <meta name="description" content="The Quiro Cafe, Station Road, Shikohabad. Explore our menu and order dine-in or takeaway." />
-    <title>The Quiro Cafe | Shikohabad</title>
-  </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quiro Cafe | Shikohabad</title>
+<style>
+:root {
+  --green:#123d30;
+  --dark:#09291f;
+  --cream:#f7f3e9;
+  --gold:#c5a46d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Georgia,serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:22px 16px;
+  text-align:center;
+}
+.logo{
+  font-size:34px;
+  letter-spacing:5px;
+  margin:0;
+}
+.tagline{
+  color:#d8c49c;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-top:8px;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:22px;
+  padding:14px 8px;
+  background:#09291f;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+}
+.hero{
+  min-height:410px;
+  background:linear-gradient(90deg,rgba(5,35,26,.88),rgba(5,35,26,.25)),
+  url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:35px;
+  color:white;
+}
+.hero h2{font-size:43px;margin:10px 0}
+.hero p{font-family:Arial;line-height:1.7}
+.eyebrow{
+  color:#e2c58c;
+  letter-spacing:3px;
+  font-size:12px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 23px;
+  background:var(--gold);
+  color:#102c22;
+  border:0;
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+section{padding:42px 18px}
+.heading{text-align:center;margin-bottom:25px}
+.heading small{color:#a17d45;letter-spacing:3px}
+.heading h2{font-size:30px;margin:9px 0}
+.about{
+  text-align:center;
+  max-width:650px;
+  margin:auto;
+  line-height:1.9;
+  color:#59675e;
+  font-family:Arial,sans-serif;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.category{
+  background:var(--green);
+  color:white;
+  padding:27px 10px;
+  text-align:center;
+  font-size:17px;
+  border-bottom:3px solid var(--gold);
+}
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;
+}
+.item{
+  background:white;
+  border:1px solid #e9e0ce;
+  padding:12px;
+  border-radius:4px;
+}
+.item img{
+  width:100%;
+  height:125px;
+  object-fit:cover;
+}
+.item h3{font-size:17px}
+.price{color:#98743d;font-weight:bold}
+.item button{
+  background:var(--green);
+  color:white;
+  padding:10px;
+  border:0;
+  width:100%;
+  cursor:pointer;
+}
+.order{
+  background:#e9e3d5;
+  text-align:center;
+}
+select,input{
+  padding:12px;
+  border:1px solid #ccc;
+  background:white;
+  margin:6px;
+  max-width:100%;
+}
+.cart{
+  background:white;
+  max-width:500px;
+  margin:20px auto;
+  padding:20px;
+  text-align:left;
+}
+footer{
+  background:var(--dark);
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+  line-height:1.9;
+}
+footer a{color:#e3c58f}
+@media(max-width:400px){
+ .logo{font-size:27px}
+ .hero h2{font-size:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="logo">THE QUIRO</h1>
+  <div class="tagline">CAFE & AMUL ICE PARLOUR</div>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#menu">MENU</a>
+  <a href="#order">ORDER</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <div class="eyebrow">A TASTE OF ELEGANCE</div>
+    <h2>Good Food.<br>Beautiful Moments.</h2>
+    <p>Your favourite place for coffee, treats<br>and delightful ice cream.</p>
+    <a class="btn" href="#menu">EXPLORE MENU</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="heading">
+    <small>WELCOME TO</small>
+    <h2>The Quiro Cafe</h2>
+  </div>
+  <p class="about">
+    A little corner of happiness in Shikohabad.
+    Discover refreshing beverages, delicious treats
+    and delightful Amul ice cream. Come for the taste,
+    stay for the experience.
+  </p>
+</section>
+
+<section>
+  <div class="heading">
+    <small>DISCOVER</small>
+    <h2>Our Collections</h2>
+  </div>
+  <div class="categories">
+    <div class="category">🍦<br>Amul Ice Cream</div>
+    <div class="category">🥤<br>Milkshakes</div>
+    <div class="category">☕<br>Hot Beverages</div>
+    <div class="category">🧋<br>Cold Beverages</div>
+    <div class="category">🍟<br>Cafe & Snacks</div>
+    <div class="category">🍰<br>Desserts</div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="heading">
+    <small>MADE WITH LOVE</small>
+    <h2>Our Menu</h2>
+    <p>Sample items — final menu coming soon.</p>
+  </div>
+  <div class="menu" id="products"></div>
+</section>
+
+<section class="order" id="order">
+  <div class="heading">
+    <small>YOUR EXPERIENCE</small>
+    <h2>Order at The Quiro</h2>
+  </div>
+  <p>Choose your table and add your favourites.</p>
+  <select id="table">
+    <option value="">Select Table</option>
+  </select>
+  <div class="cart">
+    <h3>Your Cart</h3>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total">Total: ₹0</h3>
+    <button class="btn" onclick="checkout()">Continue</button>
+    <p id="message"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="heading">
+    <small>COME VISIT US</small>
+    <h2>Find The Quiro</h2>
+  </div>
+  <p class="about">
+    Station Road, Mela Wala Bagh,<br>
+    Shikohabad, Uttar Pradesh.
+  </p>
+</section>
+
+<footer>
+  <h2>THE QUIRO</h2>
+  CAFE & AMUL ICE PARLOUR
+  <p>Station Road, Mela Wala Bagh, Shikohabad</p>
+  <p>© 2026 The Quiro Cafe. All rights reserved.</p>
+</footer>
+
+<script>
+const products = [
+ {name:"Vanilla Ice Cream",price:0,category:"Amul Ice Cream",image:"https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=400"},
+ {name:"Chocolate Ice Cream",price:0,category:"Amul Ice Cream",image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+ {name:"Cold Coffee",price:0,category:"Cold Beverages",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400"},
+ {name:"Milkshake",price:0,category:"Milkshakes",image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400"}
+];
+
+let cart=[];
+
+products.forEach((p,i)=>{
+ document.getElementById("products").innerHTML+=`
+ <div class="item">
+ <img src="${p.image}" alt="${p.name}">
+ <h3>${p.name}</h3>
+ <p class="price">Price to be announced</p>
+ <button onclick="add(${i})">Add to cart</button>
+ </div>`;
+});
+
+const table=document.getElementById("table");
+for(let i=1;i<=9;i++){
+ table.innerHTML+=`<option value="${i}">Table ${i}</option>`;
+}
+
+function add(i){
+ cart.push(i);
+ renderCart();
+}
+function renderCart(){
+ let counts={};
+ cart.forEach(i=>counts[i]=(counts[i]||0)+1);
+ document.getElementById("cartItems").innerHTML=
+ Object.keys(counts).map(i=>products[i].name+" × "+counts[i]).join("<br>");
+ document.getElementById("total").innerText="Items: "+cart.length;
+}
+function checkout(){
+ document.getElementById("message").innerText=
+ "Demo only: online ordering will be activated after secure backend setup.";
+}
+</script>
+</body>
 </html>
