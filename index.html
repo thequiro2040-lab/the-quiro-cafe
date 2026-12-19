@@ -320,6 +320,34 @@ const supabaseClient = window.supabase.createClient(
   }
 
   console.log('Quiro Menu:', data);
+const menuContainer = document.getElementById('products');
+menuContainer.innerHTML = '';
+
+data.forEach(item => {
+  const card = document.createElement('div');
+  card.style.cssText =
+    'background:#fff;color:#222;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);';
+
+  const title = document.createElement('h3');
+  title.textContent = item.name;
+
+  const price = document.createElement('p');
+  price.textContent = '₹' + item.price;
+  price.style.color = '#26734d';
+  price.style.fontWeight = 'bold';
+
+  card.appendChild(title);
+  card.appendChild(price);
+
+  if (item.description) {
+    const desc = document.createElement('p');
+    desc.textContent = item.description;
+    card.appendChild(desc);
+  }
+
+  menuContainer.appendChild(card);
+});
+
 }
 
 loadMenu();
