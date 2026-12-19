@@ -315,7 +315,7 @@ const supabaseClient = window.supabase.createClient(
     .eq('is_available', true);
 
   if (error) {
-    console.error('Menu Error:', error);
+    alert('Menu Error: ' + error.message);
     return;
   }
 
